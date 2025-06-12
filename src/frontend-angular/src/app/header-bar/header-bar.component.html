@@ -1,0 +1,19 @@
+<div class="header-container">
+  <div class="left-section">
+    <!-- <img src="assets/images/logo.png" alt="Logo" class="logo"> -->
+    <h1 class="title">Az Computer Use - PoC</h1>
+  </div>
+  <div class="right-section">
+    <!-- Login section -->
+    <div *ngIf="isLoggedIn; else loginButtonBlock">
+      <div class="user-profile">        
+        <!-- <img src="assets/images/user-icon.png" alt="User" class="user-icon"> -->
+        <span class="username">{{ username || 'User' }}</span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+    <ng-template #loginButtonBlock>
+      <button class="login-btn" (click)="login()">Login</button>
+    </ng-template>
+  </div>
+</div>

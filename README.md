@@ -1,66 +1,152 @@
-<!--
----
-page_type: sample
-languages:
-- azdeveloper
-- python
-- bicep
-- html
-products:
-- azure
-- azure-app-service
-urlFragment: azure-simple-fastapi-appservice
-name: Deploy a minimal FastAPI Application on Azure App Service (Python)
-description: A tiny, no-frills, template to deploy Python's FastAPI web framework to Azure App Service in the free tier.
----
--->
-<!-- YAML front-matter schema: https://review.learn.microsoft.com/en-us/help/contribute/samples/process/onboarding?branch=main#supported-metadata-fields-for-readmemd -->
+# WinCUA - Windows Computer User Assistant
 
-# Simple FastAPI AZD Template
+A web-based platform that allows remote control of Windows machines through a browser interface with AI assistance. This application enables users to interact with Windows systems remotely via a combination of visual UI controls and natural language commands.
 
-The most basic FastAPI "hello world" application as an AZD template ready for Azure App Service
+## 🌟 Overview
 
-![system diagram](diagram.png)
+WinCUA (Windows Computer User Assistant) is a full-stack application that integrates:
+- Remote desktop capabilities for Windows machines
+- AI-assisted computer interaction
+- Azure cloud infrastructure for deployment
+- Real-time communication between components
 
-## Usage
+## 🏗️ Architecture
 
-1. Install AZD and run the following command to initialize the project.
+The application consists of three main components:
 
-```bash
-azd init --template Azure-Samples/azd-simple-fastapi-appservice
-```
+### 1. Frontend (Angular)
+- Modern UI with responsive design
+- Chat interface for AI interaction
+- Remote desktop viewer
+- Interactive controls for machine manipulation
 
-This command will clone the code to your current folder and prompt you for the following information:
+### 2. Backend API (Python/FastAPI)
+- WebSocket and REST API endpoints
+- Session management
+- Azure VM provisioning and management
+- State management with Redis
 
-- `Environment Name`: This will be used as a prefix for the resource group that will be created to hold all Azure resources. This name should be unique within your Azure subscription.
+### 3. Windows Interaction API (Python/FastAPI)
+- Direct Windows interaction via PyAutoGUI
+- Screen capture and control
+- Environment information retrieval
+- Action scaling for different screen resolutions
 
-2. Login to your Azure account.
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.11+
+- Node.js and npm
+- Azure subscription (for deployment)
+- Azure CLI and Azure Developer CLI (azd)
+
+### Local Development Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/wincua.git
+   cd wincua
+   ```
+
+2. **Set up the Backend API**
+   ```bash
+   cd src/backend-api
+   pip install -r requirements.txt
+   uvicorn main:app --reload --port 8000
+   ```
+
+3. **Set up the Windows Interaction API**
+   ```bash
+   cd src/windows-interaction-api
+   pip install -r requirements.txt
+   uvicorn main:app --reload --port 8001
+   ```
+
+4. **Set up the Frontend**
+   ```bash
+   cd src/frontend-angular
+   npm install
+   ng serve
+   ```
+
+## ☁️ Azure Deployment
+
+This project is designed to be deployed using Azure Developer CLI (azd):
+
 ```bash
 azd auth login
-```
-
-3. Run the following command to build a deployable copy of your application, provision the template's infrastructure to Azure and also deploy the applciation code to those newly provisioned resources.
-
-```bash
 azd up
 ```
 
-This command will prompt you for the following information:
-- `Azure Location`: The Azure location where your resources will be deployed.
-- `Azure Subscription`: The Azure Subscription where your resources will be deployed.
+The deployment provisions:
+- Azure App Services for frontend and backend
+- Virtual Networks
+- Virtual Machines (Windows)
+- And other necessary Azure resources defined in the Bicep templates
 
-> NOTE: This may take a while to complete as it executes three commands: `azd package` (builds a deployable copy of your application), `azd provision` (provisions Azure resources), and `azd deploy` (deploys application code). You will see a progress indicator as it packages, provisions and deploys your application.
+## 🔧 Project Structure
 
-4. Then make changes to app.py and run `azd deploy` again to update your changes.
+```
+wincua/
+├── infra/                  # Azure Bicep infrastructure templates
+├── src/
+│   ├── backend-api/        # FastAPI backend service
+│   │   ├── agent/          # AI agent implementation
+│   │   ├── remote/         # Remote machine control modules
+│   │   ├── router/         # API routing
+│   │   ├── session/        # User session management
+│   │   └── state/          # Application state management
+│   ├── frontend-angular/   # Angular frontend application
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── chat/           # Chat interface components
+│   │   │   │   ├── remote-desktop/ # Remote desktop components
+│   │   │   │   └── services/       # Angular services
+│   │   │   └── assets/
+│   └── windows-interaction-api/ # API for Windows interaction
+│       ├── models/          # Data models
+│       └── modules/         # Windows interaction modules
+└── azure.yaml              # Azure Developer CLI configuration
+```
 
-## Access the free App Service Tier
+## 🔒 Features
 
-As the template comes, it is set to a basic plan (see [pricing](https://azure.microsoft.com/en-au/pricing/details/app-service/windows/#pricing) guide), but if you want to get started for free, you can easily update the template before you run `azd up` to leverage the free plan or the discounted developer plan. 
+- **Remote Desktop Viewing**: View Windows desktop in real-time
+- **Remote Control**: Control mouse and keyboard remotely
+- **AI Assistance**: Natural language interface for computer control
+- **Session Management**: Multiple user session support
+- **Scalable Architecture**: Components can be deployed independently
 
-Go to the [/infra/resources.bicep](https://github.com/Azure-Samples/azd-simple-fastapi-appservice/blob/main/infra/resources.bicep) file and update line 58, where the SKU is currently set to `“B1”`. Change this to `“F1”` to deploy up to 10 App Service apps for free on the **free plan** (or `“D1”`  for the **discounted developer rate** if you have more than 10 to deploy concurrently).  
+## 🛠️ Development
 
-## Notes
+### Adding New Features
 
-This uses the F1 (free) SKU for app service, which has limited CPU and RAM resources.
+1. Create a feature branch: `git checkout -b feature/your-feature-name`
+2. Implement your changes
+3. Submit a pull request
 
-See the [pricing calculator](https://azure.microsoft.com/en-au/pricing/calculator/) for details on paid SKUs replace the SKU option with a suitable choice.
+### Testing
+
+Run tests for each component:
+
+```bash
+# Backend API tests
+cd src/backend-api
+pytest
+
+# Windows Interaction API tests
+cd src/windows-interaction-api
+pytest
+
+# Frontend tests
+cd src/frontend-angular
+ng test
+```
+
+## 📄 License
+
+This project is licensed under the terms of the license included in the repository.
+
+## 👥 Contributing
+
+Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for details on how to contribute to this project.

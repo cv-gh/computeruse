@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../frontend-angular"
+		},
+		{
+			"path": "../windows-interaction-api"
+		}
+	],
+	"settings": {}
+}

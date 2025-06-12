@@ -1,12 +1,22 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
 
-name: simple-fastapi-webapp
+name: Computer-User-App
+version: 0.0.1
 metadata:
-  template: simple-fastapi-webapp@0.0.1-beta
+  template: Computer-User-App@0.0.1-beta
 infra:
     provider: "bicep"
 services:
-  web:
-    project: src
+  backend-api:
+    project: src\backend-api
     language: py
     host: appservice
+  frontend-angular:
+    project: src\frontend-angular
+    host: appservice
+    language: ts
+    dist: dist/frontend-angular/browser
+    hooks:
+      prepackage:
+        shell: sh
+        run: ./hooks/injectapi.sh

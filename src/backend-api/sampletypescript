@@ -1,0 +1,43 @@
+const socket = new WebSocket("ws://your-middleware-server/ws/USERNAME");
+
+socket.onopen = () => {
+  console.log("Connected to middleware");
+  socket.send(JSON.stringify({ action: "getUserInfo" }));
+};
+
+socket.onmessage = (event) => {
+  const message = JSON.parse(event.data);
+  console.log("Received from middleware:", message);
+};
+
+socket.onclose = () => {
+  console.log("Disconnected");
+};
+
+
+# Example user response object (mocked)
+class FakeResponse:
+    def __init__(self):
+        self.status = "completed"
+        self.id = "response123"
+        self.output = [
+            # Add items mimicking the expected structure
+        ]
+
+state_manager = StateManager()
+
+# Add state
+response = FakeResponse()
+state_manager.add_state("alice", response)
+
+# Retrieve state
+alice_state = state_manager.get_state("alice")
+if alice_state:
+    print(alice_state.previous_response_id)
+
+# Check if a state exists
+if state_manager.has_state("bob"):
+    print("Bob has a state.")
+
+# Remove state
+state_manager.remove_state("alice")

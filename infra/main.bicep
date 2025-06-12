@@ -18,6 +18,7 @@ resource resourceGroup 'Microsoft.Resources/resourceGroups@2021-04-01' = {
   tags: tags
 }
 
+
 module resources 'resources.bicep' = {
   name: 'resources'
   scope: resourceGroup
@@ -29,3 +30,5 @@ module resources 'resources.bicep' = {
 }
 
 output AZURE_LOCATION string = location
+output API_URL string = resources.outputs.APP_URI
+output WEB_URL string = resources.outputs.WEB_URI
