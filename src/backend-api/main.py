@@ -30,11 +30,12 @@ myapp.add_middleware(
 from api.v1 import vms
 from api.v1 import ws
 from api.v1 import healthz
+from api.v1 import remote
 
 myapp.include_router(vms.router, prefix="/api/v1/vm", tags=["VMs"])
 myapp.include_router(ws.router, prefix="/api/v1/ws", tags=["WebSocket"])
 myapp.include_router(healthz.router, prefix="/api/v1", tags=["Health Check"])
-
+myapp.include_router(remote.router, prefix="/api/v1", tags=["Remote Desktop"])
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

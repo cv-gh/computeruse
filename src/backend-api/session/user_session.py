@@ -42,10 +42,10 @@ class UserSession:
                         user_message = await self.websocket.receive_text()
                         if user_message.strip():
                             await self.agent.continue_task(user_message)
-                            await self.websocket.send_text(f"Agent message: Continue")
+                            # await self.websocket.send_text(f"Agent message: Continue")
                     else:
                         await self.agent.continue_task(user_message)
-                        await self.websocket.send_text(f"Agent message: Continue")
+                        # await self.websocket.send_text(f"Agent message: Continue")
 
                     if user_message:
                         await self.websocket.send_text(f"User: {user_message}")

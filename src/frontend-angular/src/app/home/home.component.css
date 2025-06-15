@@ -1,0 +1,437 @@
+.machine-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.machine-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0001;
+  transition: box-shadow 0.2s;
+}
+
+.machine-card:hover {
+  box-shadow: 0 4px 16px #0002;
+}
+
+.machine-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  color: #4caf50; /* default color */
+}
+
+.machine-icon.available {
+  color: #4caf50; /* Green */
+}
+
+.machine-icon.in-use {
+  color: #e53935; /* Red */
+}
+
+.machine-name {
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top: 4px solid #3498db;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-message {
+  padding: 15px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.no-vms {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.vm-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  position: relative;  /* Add this for absolute positioning of the Go button */
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background-color: #fff;
+  min-height: 8vh;  /* Changed from fixed height to min-height */
+  height: auto;     /* Allow height to grow based on content */
+  padding-bottom: 20px; /* Add padding at the bottom to account for the Go button */
+}
+
+.vm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vm-card.selected {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+}
+
+.vm-card.in-use {
+  opacity: 0.7;
+}
+
+.vm-icon {
+  margin-right: 15px;
+  color: #0078d4;
+}
+
+.vm-details {
+  flex-grow: 1;
+}
+
+.vm-name {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.vm-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.status-available {
+  background-color: #28a745;
+}
+
+.status-busy {
+  background-color: #dc3545;
+}
+
+.vm-info {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.vm-description {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+.action-buttons {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.connect-button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.connect-button:hover:not(:disabled) {
+  background-color: #005a9e;
+}
+
+.connect-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Add these modal-related styles to the end of your existing CSS */
+
+.add-workstation-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.add-button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.add-button:hover {
+  background-color: #218838;
+}
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  color: #6c757d;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+/* Form styles */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  border-color: #80bdff;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel-button {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.submit-button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.submit-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Add these styles to your existing CSS file */
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-actions h2 {
+  margin: 0;
+}
+
+.action-links {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.action-link {
+  color: #0078d4;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.action-link:hover {
+  text-decoration: underline;
+}
+
+.action-separator {
+  margin: 0 10px;
+  color: #ccc;
+}
+
+.connect-buttons {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.delete-button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.delete-button:hover {
+  background-color: #c82333;
+}
+
+.disabled-link {
+  color: #ccc;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Style for the Go button */
+.go-button {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #0078d4;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  z-index: 5;
+}
+
+.go-button:hover:not(:disabled) {
+  background-color: #005a9e;
+  transform: scale(1.05);
+}
+
+.go-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Add this at the end of your existing CSS file or where appropriate */
+.vm-used-by {
+  font-size: 14px;
+  color: #dc3545;  /* Red color to highlight that it's in use */
+  margin-top: 2px;
+}

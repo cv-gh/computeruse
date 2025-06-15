@@ -1,95 +1,37 @@
-<div>
-  <!-- VM Selection Modal -->
-  <div class="modal-backdrop" *ngIf="showVmModal">
-    <div class="modal">
-      <h3>Select a Virtual Machine</h3>
-      <table class="vm-table">
-        <thead>
-          <tr>
-            <th>VM Name</th>
-            <th>IP Address</th>
-            <th>In Use</th>
-            <th>User Name</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let vm of virtualMachines" [class.selected]="selectedVM === vm">
-            <td>{{ vm.name || vm.id }}</td>
-            <td>{{ vm.ipAddress }}</td>
-            <td>
-              <span [ngClass]="{'in-use': vm.inUse, 'not-in-use': !vm.inUse}">
-                {{ vm.inUse ? 'Yes' : 'No' }}
-              </span>
-            </td>
-            <td>{{ vm.userName || '-' }}</td>
-            <td>
-              <button
-                class="select-btn"
-                *ngIf="!vm.inUse"
-                (click)="selectVM(vm)"
-              >Select</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <button class="close-btn" (click)="closeVmModal()">Close</button>
+<div class="chat-container improved-chat-container">
+  <!-- Connection info header -->
+  <div class="connection-info">
+    <div class="user-info" *ngIf="userInfo">
+      <strong>User:</strong> {{ userInfo.name }}
+    </div>
+    <div class="vm-info" *ngIf="selectedVM">
+      <!-- must have sign to show if connected or disconnected -->
+      <span class="status-indicator" [ngClass]="isConnected ? 'connected' : 'disconnected'"></span>
+      <strong>Connected to:</strong> {{ selectedVM.name }} 
+      
     </div>
   </div>
 
-  <!-- Button to open modal if no VM selected -->
-  <div *ngIf="!selectedVM" class="select-vm-placeholder">
-    <button (click)="openVmModal()">Select Virtual Machine</button>
+  <div class="chat-messages improved-chat-messages" #messagesContainer>
+    <div *ngFor="let msg of messages" class="message"
+      [ngClass]="msg.sender === 'user' ? 'message-sent' : 'message-received'">
+      <span class="sender">{{ msg.sender === 'user' ? (userInfo?.name || 'You') : 'Bot' }}</span>
+      <span class="content">{{msg.content}}</span>
+    </div>
   </div>
-
-  <!-- Chat panel only if VM is selected -->
-  <div *ngIf="selectedVM" class="chat-panel improved-chat-panel">
-    <div class="vm-address-bar improved-address-bar">
-      <span class="vm-label">Connected to</span>
-      <span class="vm-name">{{ selectedVM.name || selectedVM.id }}</span>
-      <button
-        class="change-vm-btn"
-        [ngClass]="{ 'connected': isConnected, 'disconnected': !isConnected }"
-        (click)="openVmModal()"
-        aria-label="Change VM"
-      >
-        <span class="material-icons">settings</span>
+  
+  <div class="ChatBox">
+    <form class="chat-input improved-chat-input" (ngSubmit)="sendMessage()">
+      <textarea [(ngModel)]="message" name="message" placeholder="Type your message..." autocomplete="off" required
+        rows="3" [disabled]="!isConnected"></textarea>
+      <button *ngIf="!isConnected" type="button" (click)="connect()"
+        [ngClass]="{'connect-btn': true, 'disconnected': !isConnected, 'connected': isConnected}">
+        Connect
       </button>
-    </div>
-    <div class="chat-container improved-chat-container">
-      <div class="chat-messages improved-chat-messages" #messagesContainer>
-        <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender === 'user' ? 'message-sent' : 'message-received'">
-          <span class="sender">{{ msg.sender === 'user' ? 'You' : 'Bot' }}</span>
-          <span class="content">{{msg.content}}</span>
-        </div>
-      </div>
-      <form class="chat-input improved-chat-input" (ngSubmit)="sendMessage()">
-        <textarea
-          [(ngModel)]="message"
-          name="message"
-          placeholder="Type your message..."
-          autocomplete="off"
-          required
-          rows="3"
-          [disabled]="!isConnected"
-        ></textarea>
-        <button
-          *ngIf="!isConnected"
-          type="button"
-          (click)="connect()"
-          [ngClass]="{'connect-btn': true, 'disconnected': !isConnected, 'connected': isConnected}"
-        >
-          Connect
-        </button>
-        <button
-          *ngIf="isConnected"
-          type="submit"
-          [disabled]="!message"
-          [ngClass]="{'connect-btn': true, 'connected': isConnected}"
-        >
-          Send
-        </button>
-      </form>
-    </div>
+      <button *ngIf="isConnected" type="submit" [disabled]="!message"
+        [ngClass]="{'connect-btn': true, 'connected': isConnected}">
+        Send
+      </button>
+    </form>
   </div>
 </div>

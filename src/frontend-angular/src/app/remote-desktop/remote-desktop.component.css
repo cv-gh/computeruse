@@ -93,6 +93,37 @@ button {
   background-color: #1e88e5;
 }
 
+/* Add these styles for the view-only overlay */
+.vnc-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.view-only-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  z-index: 1000;
+  cursor: not-allowed;
+  pointer-events: all;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.view-only-indicator {
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 0 0 4px 0;
+  font-size: 12px;
+  margin: 0;
+}
+
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }

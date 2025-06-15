@@ -1,11 +1,7 @@
 <app-header-bar></app-header-bar>
 <div class="main-layout">
-  <div class="left-pane">
-    <app-chat></app-chat>
-  </div>
-  <div class="right-pane">
-    <app-remote-desktop></app-remote-desktop>
+  <div [@routeAnimations]="prepareRoute(outlet)">
+    <router-outlet #outlet="outlet"></router-outlet>
   </div>
 </div>
-<router-outlet />
 

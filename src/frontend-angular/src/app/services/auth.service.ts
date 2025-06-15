@@ -14,17 +14,20 @@ export class AuthService {
   public authStatus$ = this.authStatus.asObservable();
   
   public userInfo: {name: string, username: string} | null = null;
+  private msalInitialized = false;
+  private msalInitPromise: Promise<void> | null = null;
 
   constructor(
     private msalService: MsalService,
     private errorHandlingService: ErrorHandlingService
   ) {
-    this.initializeMsal();
+    this.msalInitPromise = this.initializeMsal();
   }
 
-  private initializeMsal(): void {
-    this.msalService.instance.initialize()
+  private initializeMsal(): Promise<void> {
+    return this.msalService.instance.initialize()
       .then(() => {
+        this.msalInitialized = true;
         this.checkAndUpdateAuthStatus();
         // Listen for login/logout events
         this.msalService.instance.addEventCallback((event) => {
@@ -36,10 +39,18 @@ export class AuthService {
       })
       .catch((error: Error) => {
         this.errorHandlingService.handleError(error, 'MSAL initialization failed');
+        throw error; // Re-throw to propagate error to callers
       });
   }
 
-  public checkAndUpdateAuthStatus(): void {
+  // Public method to ensure MSAL is initialized before using it
+  public ensureInitialized(): Promise<void> {
+    return this.msalInitPromise || Promise.resolve();
+  }
+
+  public async checkAndUpdateAuthStatus(): Promise<void> {
+    await this.ensureInitialized();
+    
     const accounts = this.msalService.instance.getAllAccounts();
     const isAuthenticated = accounts.length > 0;
     this.authStatus.next(isAuthenticated);
@@ -66,20 +77,26 @@ export class AuthService {
     }
   }
 
-  public login(): void {
-    this.msalService.loginRedirect()
-      .subscribe({
-        next: () => {
-          console.log('Login initiated');
-          // The redirect will happen, so this code won't run until after the redirect back
-        },
-        error: (error: Error) => {
-          this.errorHandlingService.handleError(error, 'Login failed');
-        }
+  // Make other methods async to ensure MSAL is initialized
+
+  public async login(): Promise<void> {
+    await this.ensureInitialized();
+    
+    try {
+      console.log('AuthService: Starting login redirect with config:', {
+        scopes: loginRequest.scopes,
+        redirectUri: environment.azureRedirectUri
       });
+      this.msalService.loginRedirect(loginRequest);
+    } catch (error) {
+      console.error('Login redirect error:', error);
+      this.errorHandlingService.handleError(error as Error, 'Login failed');
+    }
   }
 
-  public loginPopup(): Promise<any> {
+  public async loginPopup(): Promise<any> {
+    await this.ensureInitialized();
+    
     return new Promise((resolve, reject) => {
       this.msalService.loginPopup(loginRequest)
         .subscribe({
@@ -92,16 +109,23 @@ export class AuthService {
     });
   }
 
-  public logout(): void {
-    this.msalService.logoutRedirect({ postLogoutRedirectUri: window.location.origin })
-      .subscribe({
-        error: (error: Error) => {
-          this.errorHandlingService.handleError(error, 'Logout failed');
-        }
+  public async logout(): Promise<void> {
+    await this.ensureInitialized();
+    
+    try {
+      console.log('AuthService: Starting logout redirect');
+      this.msalService.logoutRedirect({
+        postLogoutRedirectUri: window.location.origin
       });
+    } catch (error) {
+      console.error('Logout redirect error:', error);
+      this.errorHandlingService.handleError(error as Error, 'Logout failed');
+    }
   }
 
-  public silentLogin(): Promise<void> {
+  public async silentLogin(): Promise<void> {
+    await this.ensureInitialized();
+    
     const accounts = this.msalService.instance.getAllAccounts();
     if (accounts.length === 0) {
       return Promise.reject('No accounts found');
@@ -131,21 +155,25 @@ export class AuthService {
   }
 
   // Helper method to get the current authenticated user
-  public getAuthenticatedUser() {
+  public async getAuthenticatedUser() {
+    await this.ensureInitialized();
     return this.userInfo;
   }
   
   // Helper method to check if the user is authenticated
-  public isAuthenticated(): boolean {
+  public async isAuthenticated(): Promise<boolean> {
+    await this.ensureInitialized();
     return this.msalService.instance.getAllAccounts().length > 0;
   }
 
   // Getter for user info with fallback values
-  public getUserInfo(): { name: string, username: string } {
+  public async getUserInfo(): Promise<{ name: string, username: string }> {
+    await this.ensureInitialized();
+    
     // If we don't have user info but user is authenticated, try to refresh user info
-    if (!this.userInfo && this.isAuthenticated()) {
+    if (!this.userInfo && await this.isAuthenticated()) {
       console.log('getUserInfo: userInfo is null but user is authenticated, refreshing user info');
-      this.refreshUserInfo();
+      await this.refreshUserInfo();
     }
     
     if (!this.userInfo) {
@@ -163,7 +191,9 @@ export class AuthService {
   }
   
   // Helper method to get ID token claims
-  private getIdTokenClaims(): any {
+  private async getIdTokenClaims(): Promise<any> {
+    await this.ensureInitialized();
+    
     const accounts = this.msalService.instance.getAllAccounts();
     if (accounts.length === 0) {
       return null;
@@ -174,8 +204,10 @@ export class AuthService {
   }
   
   // Force refresh user info from token claims
-  public refreshUserInfo(): void {
-    const claims = this.getIdTokenClaims();
+  public async refreshUserInfo(): Promise<void> {
+    await this.ensureInitialized();
+    
+    const claims = await this.getIdTokenClaims();
     if (!claims) {
       this.userInfo = null;
       return;

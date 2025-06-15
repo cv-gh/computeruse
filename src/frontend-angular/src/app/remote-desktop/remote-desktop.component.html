@@ -1,36 +1,18 @@
 <div class="remote-desktop-container">
-    <!-- <div class="status-container" *ngIf="machineStatus !== 'connected'">
-        <div class="status-message" *ngIf="machineStatus === 'checking'">
-            <div class="spinner"></div>
-            <p>Checking remote machine status...</p>
-        </div>
+  <div *ngIf="!vm" class="connection-message">
+    <div class="error-message">No workstation information available.</div>
+    <button class="back-button" routerLink="/home">Back to Workstations</button>
+  </div>
 
-        <div class="status-message" *ngIf="machineStatus === 'not-exists'">
-            <p>No remote machine found. Would you like to create one?</p>
-            <button class="create-button">Create Remote Machine</button>
-        </div>
+  <div *ngIf="connectionError" class="connection-message">
+    <div class="error-message">{{ connectionError }}</div>
+    <button class="retry-button" (click)="vm && connectToVm(vm)">Retry Connection</button>
+  </div>
 
-        <div class="status-message" *ngIf="machineStatus === 'creating'">
-            <div class="spinner"></div>
-            <p>Creating and initializing your remote machine. This may take several minutes...</p>
-        </div>
-
-        <div class="status-message" *ngIf="machineStatus === 'connecting'">
-            <div class="spinner"></div>
-            <p>Connecting to remote desktop at 10.0.0.4...</p>
-        </div>
-
-        <div class="status-message error" *ngIf="machineStatus === 'error'">
-            <p>{{errorMessage}}</p>
-            <button (click)="retry()" class="retry-button">Retry Connection</button>
-        </div>
-    </div> -->
-
-    <!-- VNC Container -->
-    <!-- <div class="vnc-container" [ngClass]="{'hidden': machineStatus !== 'connected'}" #vncContainer>
-    </div> -->
-    <!-- <div id="vnc-screen" style="width: 100%; height: 100%"></div> -->
-
-   <div #vncContainer ></div>
-
+  <div class="vnc-wrapper">
+    <div #vncContainer class="vnc-container" [style.display]="connectionError ? 'none' : 'block'"></div>
+    <div *ngIf="viewOnly" class="view-only-overlay">
+      <div class="view-only-indicator">View Only Mode</div>
+    </div>
+  </div>
 </div>

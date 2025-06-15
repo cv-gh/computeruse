@@ -1,14 +1,34 @@
-/* You can add global styles to this file, and also import other style files */
-
-html, body {
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
   margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
+  background: #f4f6fa;
 }
-
-/* If you have any default margin/padding on other elements that might be causing overflow: */
-* {
-  box-sizing: border-box;
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1976d2;
+  color: #fff;
+  padding: 10px 24px;
+}
+.app-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+button {
+  background: #fff;
+  color: #1976d2;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+button:hover {
+  background: #e3e9f4;
+}
+.main-content {
+  padding: 32px;
 }

@@ -6,9 +6,11 @@ class VM(BaseModel):
     ip_address: str
     port: int
     in_use: bool
+    used_by: Optional[str] = None
     desc: Optional[str] = None
 
 class UpdateInUseRequest(BaseModel):
     In_Use: bool
+    username: Optional[str] = None
 
 

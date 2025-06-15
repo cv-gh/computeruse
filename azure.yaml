@@ -6,6 +6,11 @@ metadata:
   template: Computer-User-App@0.0.1-beta
 infra:
     provider: "bicep"
+workflows:
+  up: 
+    steps:
+      - azd: provision
+      - azd: deploy --all
 services:
   backend-api:
     project: src\backend-api

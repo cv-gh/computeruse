@@ -42,8 +42,7 @@ export function MSALInstanceFactory(): IPublicClientApplication {
 // Define the loginRequest object with required scopes
 export const loginRequest = {
   scopes: [
-    'user.read',
-    `api://${environment.azureClientId}/access_as_user`
+    'User.Read'
   ]
 };
 
@@ -58,8 +57,9 @@ export function MSALGuardConfigFactory() {
 // MSAL Interceptor Configuration
 export function MSALInterceptorConfigFactory() {
   const protectedResourceMap = new Map<string, Array<string>>();
-  // Configure API endpoints that should have the token attached
-  protectedResourceMap.set(environment.apiUrl, [`api://${environment.azureClientId}/access_as_user`]);
+  
+  // Comment out or remove this line until your API is registered in Azure AD
+  // protectedResourceMap.set(environment.apiUrl, [`api://${environment.azureClientId}/access_as_user`]);
   
   return {
     interactionType: InteractionType.Redirect,

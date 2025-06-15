@@ -1,18 +1,36 @@
 import { Routes } from '@angular/router';
 import { RemoteDesktopComponent } from './remote-desktop/remote-desktop.component';
 import { MsalGuard, MsalRedirectComponent } from '@azure/msal-angular';
+import { HomeComponent } from './home/home.component';
+import { LandingpageComponent } from './landingpage/landingpage.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: RemoteDesktopComponent,
-    canActivate: [MsalGuard]
+    redirectTo: 'home',
+    pathMatch: 'full'
   },
-  { 
-    path: 'remote-desktop', 
-    component: RemoteDesktopComponent,
-    canActivate: [MsalGuard]
+  {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [MsalGuard],
+    data: { animation: 'home' }
   },
-  { path: 'auth', component: MsalRedirectComponent }
+  {
+    path: 'landingpage',
+    component: LandingpageComponent,
+    canActivate: [MsalGuard],
+    data: { animation: 'landingpage' }
+  },
+  {
+    path: 'remote-desktop',
+    component: RemoteDesktopComponent,
+    canActivate: [MsalGuard],
+    data: { animation: 'remote-desktop' }
+  },
+  {
+    path: '**',
+    redirectTo: 'home'
+  }
 ];
 

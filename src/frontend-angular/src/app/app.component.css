@@ -6,39 +6,6 @@
   overflow: hidden;
 }
 
-.main-layout {
-  display: flex;
-  flex: 1;
-  height: calc(100vh - var(--header-height, 60px));
-  overflow: hidden;
-}
-
-.left-pane {
-  width: 25%;
-  height: 100%;
-  overflow-y: auto;
-  border-right: 1px solid #ddd;
-  padding: 16px;
-}
-
-.right-pane {
-  width: 75%;
-  height: 100%;
-  overflow: hidden;
-  padding: 2px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Make sure the remote desktop component takes full height of the right pane */
-app-remote-desktop {
-  display: block;
-  height: calc(100vh - 64px); /* Adjust based on your header height */
-  width: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-}
 
 app-header {
   display: block;

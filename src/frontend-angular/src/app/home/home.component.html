@@ -1,1 +1,111 @@
-<p>home works!</p>
+<div class="container">
+  <div class="header-actions">
+    <div class="action-links">
+      <a href="#" class="action-link" (click)="openAddVmModal(); $event.preventDefault()">Add Workstation</a>
+      <span class="action-separator">|</span>
+      <a href="#" class="action-link" (click)="deleteSelectedVM(); $event.preventDefault()"
+        [ngClass]="{'disabled-link': !selectedVM}">Delete Workstation</a>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading virtual machines...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div class="vm-container" *ngIf="!loading && !error">
+    <div *ngIf="virtualMachines.length === 0" class="no-vms">
+      No virtual machines available.
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-card" *ngFor="let vm of virtualMachines"
+        [ngClass]="{'selected': selectedVM === vm, 'in-use': vm.in_use}" (click)="selectVM(vm)">
+        <div class="vm-icon">
+          <!-- Simple Windows icon SVG -->
+          <svg height="48" viewBox="0 0 48 48" width="48">
+            <rect x="4" y="4" width="18" height="18" rx="3" fill="currentColor" />
+            <rect x="26" y="4" width="18" height="18" rx="3" fill="currentColor" />
+            <rect x="4" y="26" width="18" height="18" rx="3" fill="currentColor" />
+            <rect x="26" y="26" width="18" height="18" rx="3" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="vm-details">
+          <div class="vm-name">{{ vm.name }}</div>
+          <div class="vm-status">
+            <span class="status-indicator" [ngClass]="vm.in_use ? 'status-busy' : 'status-available'"></span>
+            {{ vm.in_use ? 'Busy' : 'Available' }}
+          </div>
+          <div class="vm-info">{{ vm.ip_address }}:{{ vm.port }}</div>
+          <div class="vm-description" *ngIf="vm.desc">{{ vm.desc }}</div>
+          <div class="vm-used-by" *ngIf="vm.in_use && vm.used_by">Used by: {{ vm.used_by }}</div>
+        </div>
+        <!-- Round Go button -->
+        <button class="go-button" (click)="connectToVM(vm); $event.stopPropagation()">
+          Go
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- [disabled]="vm.in_use"  -->
+
+  <!-- Modal for adding a new workstation -->
+  <div class="modal" *ngIf="showAddVmModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New Workstation</h3>
+        <button class="close-button" (click)="closeAddVmModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="vmForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" formControlName="name" class="form-control">
+            <div class="error-message" *ngIf="vmForm.get('name')?.invalid && vmForm.get('name')?.touched">
+              Name is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ip_address">IP Address</label>
+            <input type="text" id="ip_address" formControlName="ip_address" class="form-control">
+            <div class="error-message" *ngIf="vmForm.get('ip_address')?.invalid && vmForm.get('ip_address')?.touched">
+              Valid IP address is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="port">Port</label>
+            <input type="number" id="port" formControlName="port" class="form-control">
+            <div class="error-message" *ngIf="vmForm.get('port')?.invalid && vmForm.get('port')?.touched">
+              Valid port number is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="in_use">Status</label>
+            <select id="in_use" formControlName="in_use" class="form-control">
+              <option [ngValue]="true">In Use</option>
+              <option [ngValue]="false">Available</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="desc">Description</label>
+            <input type="text" id="desc" formControlName="desc" class="form-control">
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="cancel-button" (click)="closeAddVmModal()">Cancel</button>
+            <button type="submit" class="submit-button" [disabled]="vmForm.invalid">Add Workstation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -15,14 +15,14 @@ async def get_all_vms() -> List[VM]:
         {k: v for k, v in e.items() if k not in ("PartitionKey", "RowKey")}
         for e in entities
     ]
-    return [VM(**e) for e in entities]
+    return [VM(**e) for e in cleaned_entities]
 
 async def get_vm_by_name(name: str) -> Optional[VM]:
     entity = table.get_vm(name)
     return VM(**entity) if entity else None
 
-async def update_vm_in_use(name: str, in_use: bool) -> Optional[VM]:
-    entity = table.update_vm_usage(name, in_use)
+async def update_vm_in_use(name: str, in_use: bool, username: str = None) -> Optional[VM]:
+    entity = table.update_vm_usage(name, in_use, username)
     return VM(**entity) if entity else None
 
 async def create_vm(vm: VM):
@@ -32,3 +32,10 @@ async def create_vm(vm: VM):
     elif isinstance(entity, dict):
         return VM(**entity)
     return None
+
+async def delete_vm_by_name(name: str):
+    try:
+        entity = table.delete(name)
+        return entity
+    except Exception as e:
+        return None

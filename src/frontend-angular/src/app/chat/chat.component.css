@@ -4,11 +4,10 @@
   background: #f9fafd;
   border-radius: 4px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-  padding: 2px 2px 2px 2px;
   margin: 4px 0;
-  border: 1px solid #e0e4ea;
   max-width: 480px;
   overflow: hidden;
+  width: 25%;
 }
 
 .improved-chat-panel {
@@ -26,12 +25,13 @@
 .chat-container {
   display: flex;
   flex-direction: column;
-  flex: 1 1 0;
 }
 
 .improved-chat-container {
   display: flex;
   flex-direction: column;
+  height: 95%; /* Take full height of parent */
+  position: relative; /* Allow for absolute positioning of children */
 }
 
 .connection-status {
@@ -51,15 +51,20 @@
 }
 
 .chat-messages {
-  flex: 1 1 auto;
-  padding: 2px;
+  flex: 1;
+  padding: 10px;
+  background: #f9fafb;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #fff;
-  border-radius: 2px;
-  border: 1px solid #e0e4ea;
-  margin-bottom: 10px;
+  overflow-y: auto; /* Allow scrolling but hide the bar */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 0;
+  display: none; /* Chrome, Safari, Edge */
 }
 
 .improved-chat-messages {
@@ -72,10 +77,7 @@
   overflow-y: auto; /* Allow scrolling but hide the bar */
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
-}
-.improved-chat-messages::-webkit-scrollbar {
-  width: 0;
-  display: none; /* Chrome, Safari, Edge */
+  margin-bottom: 10px; /* Add some space before the ChatBox */
 }
 
 .message {
@@ -131,56 +133,14 @@
 
 .chat-input {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 0;
-  border-top: none;
-  background: transparent;
-  
-  textarea {
-    flex: 1;
-    resize: none;
-    padding: 5px;
-    border-radius: 6px;
-    border: 1px solid #e0e4ea;
-    font-size: 1em;
-    background: #f5f7fa;
-    transition: border 0.2s;
-  }
-  
-  textarea:focus {
-    border: 1.5px solid #1976d2;
-    outline: none;
-    background: #fff;
-  }
-  
-  button {
-    padding: 2px 2px;
-    background-color: #1976d2;
-    color: white;
-    border: none;
-    border-radius: 2px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background 0.2s;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    
-    &:disabled {
-      background-color: #cccccc;
-      cursor: not-allowed;
-    }
-  }
-}
-
-.improved-chat-input {
-  display: flex;
   gap: 8px;
   padding: 14px;
   background: #f5f7fa;
   border-top: 1px solid #e0e0e0;
+  
 }
 
-.improved-chat-input textarea {
+.chat-input textarea {
   flex: 1;
   border-radius: 8px;
   border: 1px solid #cfd8dc;
@@ -191,248 +151,128 @@
   transition: border 0.2s;
 }
 
-.improved-chat-input textarea:focus {
+.chat-input textarea:focus {
   border: 1.5px solid #1976d2;
   outline: none;
 }
 
-.connect-btn {
-  position: relative;
-  padding-right: 10px;
+/* Add this new class for ChatBox */
+.ChatBox {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background-color: white; /* Match your design */
+  z-index: 10; /* Ensure it stays on top */
+}
+
+/* Enhanced button styles for chat component */
+button.connect-btn {
+  padding: 10px 18px;
   border: none;
   border-radius: 8px;
-  padding: 0 22px;
-  font-size: 1em;
   font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
-  background: #1976d2;
-  color: #fff;
-  transition: background 0.2s;
-  height: 44px;
+  transition: all 0.2s ease;
+  min-width: 90px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.connect-btn.disconnected {
-  background: #bdbdbd;
+/* Style for Connect button when disconnected */
+button.connect-btn.disconnected {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
 }
 
-.connect-btn:disabled {
-  opacity: 0.6;
+button.connect-btn.disconnected:hover {
+  background: linear-gradient(135deg, #43A047, #2E7D32);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+/* Style for Send button when connected */
+button.connect-btn.connected {
+  background: linear-gradient(135deg, #1976d2, #1565C0);
+  color: white;
+}
+
+button.connect-btn.connected:hover {
+  background: linear-gradient(135deg, #1E88E5, #1565C0);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+button.connect-btn:disabled {
+  background: #e0e0e0;
+  color: #9e9e9e;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
-.status-bar {
+/* Improve the chat input form layout */
+.improved-chat-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Add these styles for the connection info section */
+.connection-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  border-radius: 5px 5px 0 0;
+  font-size: 0.9rem;
+}
+
+.user-info, .vm-info {
+  padding: 5px;
+}
+
+.user-info {
+  color: #2c3e50;
+}
+
+.vm-info {
+  color: #34495e;
+  text-align: right;
+}
+
+/* Add these styles for the status indicator */
+.status-indicator {
   display: inline-block;
-  width: 40px;
+  width: 10px;
   height: 10px;
-  border-radius: 4px;
-  margin-left: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
   vertical-align: middle;
 }
 
-.green-bar {
-  background: #4caf50;
+.status-indicator.connected {
+  background-color: #4CAF50; /* Green color */
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
 }
 
-.red-bar {
-  background: #f44336;
+.status-indicator.disconnected {
+  background-color: #F44336; /* Red color */
+  box-shadow: 0 0 5px rgba(244, 67, 54, 0.5);
 }
 
-.connect-btn.connected {
-  background: #4caf50;
-  color: #fff;
-}
 
-.connect-btn.disconnected {
-  background: #f44336;
-  color: #fff;
-}
 
-.status-label {
-  display: inline-flex;
-  align-items: center;
-}
 
-.status-vertical-bar {
-  display: inline-block;
-  width: 8px;
-  height: 24px;
-  border-radius: 4px;
-  margin-left: 10px;
-}
 
-.modal-backdrop {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
 
-.modal {
-  background: #fff;
-  padding: 24px 32px;
-  border-radius: 8px;
-  min-width: 320px;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
-}
 
-.modal ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px 0;
-}
-
-.modal li {
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.modal li.selected {
-  font-weight: bold;
-  color: #007bff;
-}
-
-.vm-address-bar {
-  display: flex;
-  align-items: center;
-  background: #f5f7fa;
-  border: 1px solid #e0e0e0;
-  border-radius: 2px;
-  padding: 2px 2px;
-  margin-bottom: 2px;
-  font-size: 1.08em;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-}
-
-.improved-address-bar {
-  display: flex;
-  align-items: center;
-  background: #f5f7fa;
-  padding: 16px;
-  border-bottom: 1px solid #e0e0e0;
-  font-size: 1.1em;
-}
-
-.vm-label {
-  color: #888;
-  margin: 1px;
-  font-weight: 300;
-  color: #222;
-  overflow: hidden;
-}
-
-.vm-name {
-  font-weight: 300;
-  color: #222;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vm-name {
-  font-weight: 600;
-  margin-left: 8px;
-  color: #1976d2;
-}
-
-.change-vm-btn {
-  margin-left: 8px;
-  font-size: 1.3em;
-  background: none;
-  border: none;
-  border-radius: 50%;
-  padding: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.change-vm-btn {
-  margin-left: auto;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #888;
-  font-size: 1.3em;
-}
-
-.change-vm-btn:hover {
-  background: #e0e0e0;
-}
-
-.change-vm-btn.connected {
-  color: #fff;
-  background: #4caf50;
-}
-
-.change-vm-btn.disconnected {
-  color: #fff;
-  background: #f44336;
-}
-
-.select-vm-placeholder {
-  text-align: center;
-  margin-top: 40px;
-}
-
-.vm-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 1rem;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.vm-table th, .vm-table td {
-  padding: 0.75em 1em;
-  border-bottom: 1px solid #e0e0e0;
-  text-align: left;
-}
-.vm-table th {
-  background: #f5f7fa;
-  font-weight: 600;
-  color: #333;
-}
-.vm-table tr.selected {
-  background: #e3f2fd;
-}
-.vm-table tr:hover {
-  background: #f1f8ff;
-}
-.in-use {
-  color: #d32f2f;
-  font-weight: bold;
-}
-.not-in-use {
-  color: #388e3c;
-  font-weight: bold;
-}
-.select-btn {
-  background: #1976d2;
-  color: #fff;
-  border: none;
-  padding: 0.5em 1.2em;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.select-btn:hover {
-  background: #1565c0;
-}
-.close-btn {
-  margin-top: 1em;
-  background: #eee;
-  border: none;
-  padding: 0.5em 1.2em;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.close-btn:hover {
-  background: #e0e0e0;
-}
 

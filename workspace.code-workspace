@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "src/backend-api"
+		},
+		{
+			"path": "src/frontend-angular"
+		}
+	],
+	"settings": {}
+}

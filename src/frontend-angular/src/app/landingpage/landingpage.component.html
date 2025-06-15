@@ -1,0 +1,21 @@
+<div class="vm-info-banner" *ngIf="vm">
+  <div class="vm-info-banner-header">
+    <!-- <span class="vm-name">{{vm.name}}</span> -->
+    <!-- <span class="vm-status">Status: <span class="status-indicator status-busy"></span>In Use</span> -->
+    <div class="action-buttons">
+      <a class="interact-toggle" (click)="toggleInteraction()" [class.active]="isInteractionEnabled">
+        {{ isInteractionEnabled ? 'View Only' : 'Interact' }}
+      </a>
+      <button class="disconnect-btn" (click)="disconnect()">Disconnect</button>
+    </div>
+  </div>
+</div>
+
+<div class="landing-container">
+  <div class="left-pane">
+    <app-chat #chatComponent></app-chat>
+  </div>
+  <div class="right-pane">
+    <app-remote-desktop #remoteDesktopComponent></app-remote-desktop>
+  </div>
+</div>

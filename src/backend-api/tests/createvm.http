@@ -2,9 +2,25 @@ POST http://localhost:8000/api/v1/vm/  HTTP/1.1
 Content-Type: application/json
 
 {
-    "name": "Windows11-03",
+    "name": "Windows11-041",
     "ip_address": "10.0.0.4",
     "port": 2048,
-    "in_use": "False",
+    "in_use": "True",
     "desc": "kvm"
 }
+
+###
+
+GET http://localhost:8000/api/v1/vm/  HTTP/1.1
+Content-Type: application/json
+
+###
+PATCH http://localhost:8000/api/v1/vm/use/Windows11-03  HTTP/1.1
+Content-Type: application/json
+
+###
+PATCH http://localhost:8000/api/v1/vm/release/Windows11-03  HTTP/1.1
+Content-Type: application/json
+
+###
+{"name":"Windows11-03","ip_address":"10.0.0.4","port":2048,"in_use":true,"desc":null}
