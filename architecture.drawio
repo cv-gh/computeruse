@@ -1,56 +1,140 @@
 <mxfile host="65bd71144e">
     <diagram id="8XWqBd98lKNBTEbqHf6C" name="Page-1">
-        <mxGraphModel dx="1575" dy="546" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1611" dy="625" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="2" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="2" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="200" y="80" width="420" height="180" as="geometry"/>
                 </mxCell>
-                <mxCell id="3" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="3" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="680" y="80" width="430" height="180" as="geometry"/>
                 </mxCell>
-                <mxCell id="4" value="Win#1" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" vertex="1" parent="1">
+                <mxCell id="4" value="Win#1" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
                     <mxGeometry x="760" y="147" width="50" height="46" as="geometry"/>
                 </mxCell>
-                <mxCell id="5" value="Win#2" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" vertex="1" parent="1">
+                <mxCell id="5" value="Win#2" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
                     <mxGeometry x="880" y="147" width="50" height="46" as="geometry"/>
                 </mxCell>
-                <mxCell id="6" value="App Svc Vnet Integration" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="6" value="App Svc Vnet Integration" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="450" y="133" width="120" height="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="7" value="App PE" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="7" value="App PE" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="250" y="133" width="120" height="60" as="geometry"/>
                 </mxCell>
-                <mxCell id="12" style="edgeStyle=none;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="8" target="7">
+                <mxCell id="12" style="edgeStyle=none;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="8" target="7" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="8" value="App Service - Angular UI" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/App_Services.svg;" vertex="1" parent="1">
+                <mxCell id="8" value="App Service - Angular UI" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/App_Services.svg;" parent="1" vertex="1">
                     <mxGeometry x="200" y="290" width="50" height="50" as="geometry"/>
                 </mxCell>
-                <mxCell id="13" style="edgeStyle=none;html=1;" edge="1" parent="1" source="9" target="7">
+                <mxCell id="13" style="edgeStyle=none;html=1;" parent="1" source="9" target="7" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="9" value="App Service - Python API" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/App_Services.svg;" vertex="1" parent="1">
+                <mxCell id="9" value="App Service - Python API" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/App_Services.svg;" parent="1" vertex="1">
                     <mxGeometry x="60" y="380" width="50" height="50" as="geometry"/>
                 </mxCell>
-                <mxCell id="11" style="edgeStyle=none;html=1;" edge="1" parent="1" source="10" target="7">
+                <mxCell id="11" style="edgeStyle=none;html=1;" parent="1" source="10" target="7" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="10" value="Available VMs" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.storage;pointerEvents=1;" vertex="1" parent="1">
+                <mxCell id="10" value="Available VMs" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.storage;pointerEvents=1;" parent="1" vertex="1">
                     <mxGeometry x="60" y="190" width="50" height="40" as="geometry"/>
                 </mxCell>
-                <mxCell id="14" value="Entra Auth" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Entra_Domain_Services.svg;" vertex="1" parent="1">
+                <mxCell id="14" value="Entra Auth" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Entra_Domain_Services.svg;" parent="1" vertex="1">
                     <mxGeometry x="70" y="30" width="68" height="68" as="geometry"/>
                 </mxCell>
-                <mxCell id="18" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="15" target="7">
+                <mxCell id="18" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="15" target="7" edge="1">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="15" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                <mxCell id="15" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="210" y="460" width="360" height="170" as="geometry"/>
                 </mxCell>
-                <mxCell id="16" value="" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/management_governance/Managed_Desktop.svg;" vertex="1" parent="1">
+                <mxCell id="16" value="" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/management_governance/Managed_Desktop.svg;" parent="1" vertex="1">
                     <mxGeometry x="342" y="518" width="68" height="63.2" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="s2FAKePxZhGXYB5E-Apt" name="Page-2">
+        <mxGraphModel dx="1611" dy="587" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-1" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="120" width="770" height="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-2" value="User Desktops" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="180" width="120" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-3" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="200" width="50" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-4" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="270" width="50" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-5" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="180" width="120" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-6" value="PE&lt;br&gt;App Svc&lt;br&gt;Storage Account" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/networking/Private_Endpoint.svg;" parent="1" vertex="1">
+                    <mxGeometry x="234" y="212" width="72" height="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-7" value="App Service&lt;br&gt;Outbound VNET&amp;nbsp;&lt;br&gt;Integration" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="180" width="120" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-8" value="Worker Desktops" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="630" y="180" width="140" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-9" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
+                    <mxGeometry x="670" y="200" width="50" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-10" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/VirtualMachineWindows.svg;" parent="1" vertex="1">
+                    <mxGeometry x="670" y="278" width="50" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-14" style="edgeStyle=none;html=1;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-11" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="270" y="290" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-16" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-11" target="O0kvD8CUdRQ2XDsP1u4W-7" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-11" value="BE-PY" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/containers/App_Services.svg;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="430" width="64" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-13" style="edgeStyle=none;html=1;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-12" target="O0kvD8CUdRQ2XDsP1u4W-6" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-12" value="FE-ANG" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/compute/App_Services.svg;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="430" width="64" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-18" style="edgeStyle=none;html=1;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-17" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="240" y="340" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-17" value="Table Storage" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.storage;pointerEvents=1;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="440" width="50" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-19" value="privatelink.azurewebsites.net" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/DNS.svg;" parent="1" vertex="1">
+                    <mxGeometry x="70" y="20" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-20" value="privatelink.table.core.windows.net" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/DNS.svg;" parent="1" vertex="1">
+                    <mxGeometry x="257" y="20" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-21" value="Entra Auth" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Entra_Domain_Services.svg;" parent="1" vertex="1">
+                    <mxGeometry x="425" y="11" width="68" height="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-22" value="CUA" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/ai_machine_learning/Azure_OpenAI.svg;" parent="1" vertex="1">
+                    <mxGeometry x="572" y="20" width="68" height="68" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-23" style="edgeStyle=none;html=1;entryX=0.265;entryY=1.029;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-7" target="O0kvD8CUdRQ2XDsP1u4W-22" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-24" style="edgeStyle=none;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" parent="1" source="O0kvD8CUdRQ2XDsP1u4W-7" target="O0kvD8CUdRQ2XDsP1u4W-17" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="O0kvD8CUdRQ2XDsP1u4W-27" value="Bastion" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="484" y="278" width="120" height="60" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
