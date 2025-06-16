@@ -11,7 +11,12 @@ param location string
 
 var existingKeyVaultName = 'kv-cv01' 
 var existingKeyVaultResourceGroup = 'RG-TFState' 
-var vmAdminPasswordSecretName = 'vmadmin'
+
+@minLength(8)
+@secure()
+@description('VM Password')
+param vmPassword string
+
 var openAiApiKeySecretName = 'openai-cua'
 
 var resourceToken = toLower(uniqueString(subscription().id, name, location))
@@ -86,13 +91,10 @@ module vmModule 'modules/virtualmachines.bicep' = {
     workerDesktopSubnetId: networkModule.outputs.workerDesktopSubnetId
     userDesktopSubnetId: networkModule.outputs.userDesktopSubnetId
     workerVmNsgId: networkModule.outputs.workerVmNsgId
-    // Pass the actual password value
-    // vmAdminPassword: existingKeyVault.getSecret(vmAdminPasswordSecretName)
-    vmAdminPassword: '@P2ssw0rd!!'
+    vmAdminPassword: vmPassword
   }
 }
 
-// 6. Add role assignment for API app's managed identity - Table Contributor role
 module roleAssignmentModule 'modules/roleAssignment.bicep' = {
   name: 'roleAssignmentDeploy'
   scope: resourceGroup
